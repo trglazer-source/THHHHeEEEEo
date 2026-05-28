@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Timeline</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+header {
+    background: #1f1f1f;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #333;
+}
+
+nav a {
+    color: #4da6ff;
+    text-decoration: none;
+}
+
+.container {
+    width: 80%;
+    margin: 40px auto;
+}
+
+/* TIMELINE */
+.timeline {
+    position: relative;
+    margin-top: 40px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: #444;
+    transform: translateX(-50%);
+}
+
+.event {
+    background: #1e1e1e;
+    padding: 20px;
+    margin: 30px 0;
+    width: 40%;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.event:hover {
+    background: #2a2a2a;
+    transform: scale(1.03);
+}
+
+.event.left {
+    left: 0;
+}
+
+.event.right {
+    left: 55%;
+}
+
+/* EVENT PAGE */
+#eventPage {
+    display: none;
+}
+
+.back {
+    color: #4da6ff;
+    cursor: pointer;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.box {
+    background: #1e1e1e;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Interactive Timeline</h1>
+    <nav><a href="#" onclick="showTimeline()">Home</a></nav>
+</header>
+
+<div class="container">
+
+    <!-- TIMELINE -->
+    <div id="timeline">
+
+        <div class="timeline">
+
+            <div class="event left" onclick="openEvent('Event 1')">
+                <h2>Event 1</h2>
+                <p>Click to open blank page</p>
+            </div>
+
+            <div class="event right" onclick="openEvent('Event 2')">
+                <h2>Event 2</h2>
+                <p>Click to open blank page</p>
+            </div>
+
+            <div class="event left" onclick="openEvent('Event 3')">
+                <h2>Event 3</h2>
+                <p>Click to open blank page</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- EVENT PAGE -->
+    <div id="eventPage">
+        <span class="back" onclick="showTimeline()">← Back to timeline</span>
+        <h1 id="eventTitle"></h1>
+
+        <div class="box">
+            <h3>Description</h3>
+            <p>Write here...</p>
+        </div>
+
+        <div class="box">
+            <h3>Details</h3>
+            <p>Write here...</p>
+        </div>
+
+        <div class="box">
+            <h3>Notes</h3>
+            <p>Write here...</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function openEvent(name) {
+    document.getElementById("timeline").style.display = "none";
+    document.getElementById("eventPage").style.display = "block";
+    document.getElementById("eventTitle").innerText = name;
+}
+
+function showTimeline() {
+    document.getElementById("timeline").style.display = "block";
+    document.getElementById("eventPage").style.display = "none";
+}
+</script>
+
+</body>
+</html>
